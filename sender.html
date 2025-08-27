@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Sender</title>
+</head>
+<body>
+  <h1>Send a Message</h1>
+  <input type="text" id="msg" placeholder="Enter message">
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    async function sendMessage() {
+      const text = document.getElementById("msg").value.trim();
+      if (!text) return alert("Type something!");
+
+      await fetch("/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+
+      alert("Message sent!");
+      document.getElementById("msg").value = "";
+    }
+  </script>
+</body>
+</html>

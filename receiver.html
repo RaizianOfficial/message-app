@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Receiver</title>
+</head>
+<body>
+  <h1>Messages</h1>
+  <ul id="messages"></ul>
+
+  <script>
+    async function loadMessages() {
+      const res = await fetch("/messages");
+      const data = await res.json();
+
+      const list = document.getElementById("messages");
+      list.innerHTML = "";
+      data.forEach(m => {
+        const li = document.createElement("li");
+        li.textContent = `${m.text} (${new Date(m.time).toLocaleString()})`;
+        list.appendChild(li);
+      });
+    }
+
+    setInterval(loadMessages, 2000); // refresh every 2 sec
+    loadMessages();
+  </script>
+</body>
+</html>
